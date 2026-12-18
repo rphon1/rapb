@@ -150,9 +150,6 @@
       <a className="brand" href="#home" onClick=${props.go('home')} aria-label=${C.name}><${Wordmark} size=${20} /><span>Rafael Pacheco Braganza</span></a>
       <div className="nav-right">
         <button className="nav-btn" onClick=${props.toggleLang} aria-label=${props.lang === 'en' ? 'Cambiar a español' : 'Switch to English'}><b className=${props.lang === 'en' ? 'on' : ''}>EN</b><span aria-hidden="true">/</span><b className=${props.lang === 'es' ? 'on' : ''}>ES</b></button>
-        <button className="nav-btn" onClick=${function () { A.toggle(); }} aria-pressed=${au.playing}>
-          <span className=${'bars' + (au.playing ? ' live' : '')} aria-hidden="true"><i></i><i></i><i></i></span><span className="lbl">${au.playing ? t('sound_off') : t('sound_on')}</span>
-        </button>
         <button className="nav-btn" onClick=${props.openMenu} aria-haspopup="dialog">${t('menu')}</button>
       </div>
     </header>`;
@@ -241,11 +238,9 @@
           <div className="hero-cta">
             <a className="btn solid" href="#work" onClick=${go('work')}>${t('cta_work')}</a>
             <a className="btn" href="#contact" onClick=${go('contact')}>${t('cta_project')}</a>
-            <button className="btn ghost" onClick=${props.openReel}>${t('cta_reel')}</button>
           </div>
         </div>
       </section>
-      <section className="band deep"><${SignalBlock} t=${t} eyebrow=${t('tagline')} /></section>
       <section className="band light">
         <div className="dims-head"><h2 className="lede" style=${{ maxWidth: '18ch' }}>${t('dims_title')}</h2></div>
         ${RPB.dimensions.map(function (d, i) { return h`<article className="dim" key=${i}>
@@ -464,7 +459,6 @@
     return h`<div className="page">
       <div className="page-head"><span className="mono">05 / ${t('nav_lab')}</span><h1 className="display h-xl">${t('lab_title')}</h1><p className="lede">${t('lab_intro')}</p></div>
       <section style=${{ padding: '0 var(--pad) clamp(3rem, 7vw, 6rem)' }}><${VoicingLab} t=${t} /></section>
-      <section className="band deep"><${SignalBlock} t=${t} eyebrow=${t('lab_status_live')} /></section>
       <section className="band"><div className="two"><h2>${t('kind_development')}</h2><div>
         <h3 className="display h-lg">${wood.title}</h3>
         <p className="lede" style=${{ margin: '1.5rem 0 2rem', maxWidth: '28ch' }}>${L(wood.summary, lang)}</p>
@@ -622,9 +616,7 @@
       <${Nav} t=${t} lang=${lang[0]} go=${go} route=${r} toggleLang=${function () { lang[1](lang[0] === 'en' ? 'es' : 'en'); }} openMenu=${function () { menu[1](true); }} />
       <main id="main" key=${r}>${page}</main>
       <${Footer} t=${t} go=${go} />
-      <${Player} t=${t} lang=${lang[0]} />
       ${menu[0] ? h`<${Menu} t=${t} route=${r} go=${go} close=${function () { menu[1](false); }} />` : null}
-      ${reel[0] ? h`<${Showreel} t=${t} lang=${lang[0]} close=${function () { reel[1](false); }} />` : null}
     </div>`;
   }
 
